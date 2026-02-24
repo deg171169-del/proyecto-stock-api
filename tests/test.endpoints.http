@@ -1,0 +1,45 @@
+### Variables globales
+@baseUrl = http://localhost:3000/api/v1
+@apiKey = secreto123
+# ID Variable (Reemplázalo manualmente después de crear un producto para probar GET/PUT/DELETE)
+@productoId = cfebc65d-0313-40ba-8611-6322f21c3b7c
+
+### 1. Listar productos (Público)
+GET {{baseUrl}}/productos
+
+### 2. Crear producto (Público)
+POST {{baseUrl}}/productos
+Content-Type: application/json
+
+{
+  "producto": "Teclado Mecánico",
+  "stockAmount": 50
+}
+
+### 3. Obtener producto por ID (Público)
+GET {{baseUrl}}/productos/{{productoId}}
+
+### 4. Intento de Update sin autenticación (Debe fallar - 401)
+PUT {{baseUrl}}/productos/{{productoId}}
+Content-Type: application/json
+
+{
+  "stockAmount": 60
+}
+
+### 5. Update con API Key válida (Debe funcionar)
+PUT {{baseUrl}}/productos/{{productoId}}
+Content-Type: application/json
+x-api-key: {{apiKey}}
+
+{
+  "stockAmount": 55,
+  "producto": "Teclado Mecánico RGB"
+}
+
+### 6. Endpoint de Albums CSV
+GET {{baseUrl}}/albums/csv
+
+### 7. Delete Protegido (Debe funcionar)
+DELETE {{baseUrl}}/productos/{{productoId}}
+x-api-key: {{apiKey}}
